@@ -204,5 +204,17 @@ describe( 'clonedeep(...)', () => {
 		expect( cloned.big ).toBe( 11n );
 		expect( cloned.plain ).toBe( 'unchanged' );
 	} );
+
+	test( 'gives customizer and CloneablesMap precedence over instance .clone(), .cloneNode(), and .copy() methods', () => {
+		const item = new WithCloneMethod( 'orig' );
+	
+		const viaCustomizer = clonedeep( item, () => new WithCloneMethod( 'customizer-override' ) );
+		expect( viaCustomizer.value ).toBe( 'customizer-override' );
+	
+		const viaMap = clonedeep( item, {
+			WithCloneMethod: () => new WithCloneMethod( 'map-override' )
+		} );
+		expect( viaMap.value ).toBe( 'map-override' );
+	} );
 } );
 
