@@ -18,7 +18,7 @@
 	<a href="https://www.npmjs.com/package/@webKrafters/clone-total">
 		<img alt="Downloads" src="https://img.shields.io/npm/dt/@webkrafters/clone-total.svg">
 	</a>
-	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/clone-total.js?color=blue">
+	<img alt="GitHub package.json version" src="https://img.shields.io/github/package-json/v/webKrafters/clone-total.js">
 </p>
 
 <ul>
