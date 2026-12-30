@@ -62,33 +62,34 @@ const mappedCopy = clonedeep( value, cloneablesMap );
 <table>
 	<thead>
 		<th></th>
-		<th>NAME</th>
+		<th align="center">NAME</th>
 		<th>DESCRIPTION</th>
-		<th>TYPE</th>
-		<th>DEFAULT</th>
+		<th align="center">TYPE</th>
+		<th align="center">DEFAULT</th>
 	</thead>
 	<tbody>
 		<tr>
 			<td>1.</td>
-			<td><b>value</b></td>
+			<td align="center"><b>value</b></td>
 			<td>The value or nested object graph to deeply clone.</td>
-			<td><code>T</code></td>
-			<td>N.A.</td>
+			<td align="center"><code>T</code></td>
+			<td align="center">N.A.</td>
 		</tr>
 		<tr>
 			<td>2.</td>
-			<td>
-				<b>customizer | cloneables</b><br />
+			<td align="center">
+				<b>customizer</b><br />or<br /><b>cloneables</b>
 				<i>[optional]</i>
 			</td>
 			<td>
 				Either a per-node <code>Customizer</code> callback returning a replacement value (or <code>undefined</code> to fall back to default cloning), or a <code>CloneablesMap</code> mapping constructor names / <code>typeof</code> tags to clone factory functions.
 			</td>
-			<td>
+			<td align="center">
 				<code>Customizer</code><br />
+				  or<br />
 				<code>CloneablesMap</code>
 			</td>
-			<td><code>undefined</code></td>
+			<td align="center"><code>undefined</code></td>
 		</tr>
 	</tbody>
 </table>
