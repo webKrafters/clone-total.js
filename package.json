@@ -1,13 +1,13 @@
 {
   "alias": "clone-total.js",
-  "author": "Stephen Isienyi <stephen.isienyi@webkrafting.com>",
+  "author": "Stephen Isienyi <stephen.isienyi@webkrafters.tech>",
   "bugs": {
     "url": "https://github.com/webKrafters/clone-total.js/issues"
   },
   "contributors": [
     "steveswork <stephen.isienyi@gmail.com> (https://github.com/steveswork)"
   ],
-  "description": "Clone Total - Regular clonedeep including all instances implementing the `clone` and the `cloneNode` methods.",
+  "description": "Clone Total - Regular clonedeep including all instances implementing the `copy`, `clone` and the `cloneNode` methods.",
   "devDependencies": {
     "@babel/cli": "^7.17.0",
     "@babel/core": "^7.20.5",
@@ -16,11 +16,9 @@
     "@babel/plugin-transform-runtime": "^7.17.0",
     "@babel/preset-env": "^7.20.2",
     "@types/jest": "^29.5.12",
-    "@types/lodash": "^4.17.4",
     "@types/node": "^20.11.28",
     "babel-loader": "^8.2.5",
     "jest": "^29.7.0",
-    "lodash.clonedeepwith": "^4.5.0",
     "ts-jest": "^29.1.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.2"
@@ -29,7 +27,7 @@
     "dist",
     "logo.svg"
   ],
-  "homepage": "https://github.com/webKrafters/clone-total.js/readme",
+  "homepage": "https://github.com/webKrafters/clone-total.js/blob/master/README.md",
   "keywords": [
     "clone",
     "clone deep",
@@ -53,10 +51,6 @@
   "license": "MIT",
   "main": "dist/index.js",
   "name": "@webkrafters/clone-total",
-  "peerDependencies": {
-    "@types/lodash": ">= 4.x",
-    "lodash.clonedeepwith": ">= 4.x"
-  },
   "publishConfig": {
     "access": "public"
   },
@@ -72,5 +66,5 @@
     "test:watch": "jest --updateSnapshot --watchAll"
   },
   "types": "dist/index.d.ts",
-  "version": "1.0.1"
+  "version": "1.1.0-alpha.0"
 }
