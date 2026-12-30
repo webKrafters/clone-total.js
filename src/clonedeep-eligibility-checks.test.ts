@@ -27,6 +27,14 @@ describe( 'verify(...)', () => {
 			value
 		});
 	} );
+	test( 'is positive for null-prototype objects', () => {
+		const value = Object.create( null );
+		expect( verify( value ) ).toEqual({
+			isEligible: true,
+			typeName: 'Object',
+			value
+		});
+	} );
 	test( 'is negative for values with unknown types', () => {
 		class Test {}
 		const value = new Test();
@@ -35,5 +43,24 @@ describe( 'verify(...)', () => {
 			typeName: 'Test',
 			value
 		});
+	} );
+	describe( 'Anonymous classes', () => {
+		test( 'returns Unknown and isEligible: false by default', () => {
+			const value = new ( class {} )();
+			expect( verify( value ) ).toEqual({
+				isEligible: false,
+				typeName: 'Unknown',
+				value
+			});
+		} );
+		test( 'returns Var Name and isEligible: false when referencible', () => {
+			const Anon = class {};
+			const value = new Anon();
+			expect( verify( value ) ).toEqual({
+				isEligible: false,
+				typeName: 'Anon',
+				value
+			});
+		} );
 	} );
 } );
