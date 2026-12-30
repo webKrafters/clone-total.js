@@ -178,8 +178,7 @@ describe( 'clonedeep(...)', () => {
 
 	test( 'supports Customizer function as 2nd argument', () => {
 		const customizer: Customizer = ( val, key ) => {
-			if ( key === 'secret' ) { return '[REDACTED]'; }
-			return undefined;
+			if ( key === 'secret' ) { return '[REDACTED]' }
 		};
 
 		const cloned = clonedeep( { name: 'Alice', secret: '12345' }, customizer );
