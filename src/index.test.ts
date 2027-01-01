@@ -194,6 +194,8 @@ describe( 'clonedeep(...)', () => {
 		const original = {
 			entity: new CustomNonCloneable( 7 ),
 			big: 10n,
+			nil: null,
+			undef: undefined,
 			plain: 'unchanged'
 		};
 
@@ -203,6 +205,12 @@ describe( 'clonedeep(...)', () => {
 		expect( cloned.entity.id ).toBe( 70 );
 		expect( cloned.big ).toBe( 11n );
 		expect( cloned.plain ).toBe( 'unchanged' );
+	} );
+
+	test( 'recognizes and applies the new client altered constructor', () => {
+		const errNoCtor = new Error( 'fallback-ctor' );
+		Object.defineProperty( errNoCtor, 'constructor', { value: undefined } );
+		expect( clonedeep( errNoCtor ).message ).toBe( 'fallback-ctor' );
 	} );
 
 	test( 'gives customizer and CloneablesMap precedence over instance .clone(), .cloneNode(), and .copy() methods', () => {
