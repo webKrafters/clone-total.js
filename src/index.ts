@@ -138,16 +138,9 @@ function cloneNodeInternal<T>(
 		case '[object Number]': return new Number( value.valueOf() );
 		case '[object String]': return new String( value.valueOf() );
 		case '[object Error]': {
-			const Ctor = value.constructor || Error;
-			const copy = new Ctor( value.message );
+			const copy = new value.constructor( value.message );
 			if( value.stack !== undefined ) { copy.stack = value.stack; }
 			if( value.name !== undefined ) { copy.name = value.name; }
-			stack.set( value, copy );
-			copyObjectProperties( value, copy, customizer, cloneables, stack );
-			return copy;
-		};
-		case '[object Arguments]': {
-			const copy: Record<PropertyKey, unknown> = {};
 			stack.set( value, copy );
 			copyObjectProperties( value, copy, customizer, cloneables, stack );
 			return copy;
